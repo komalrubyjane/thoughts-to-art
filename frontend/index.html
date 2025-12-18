@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>MindCanvas – Thoughts to Art</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  background: linear-gradient(120deg, #d6c6c6, #e8cfcf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== MAIN CARD ===== */
+.container {
+  width: 1000px;
+  height: 560px;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* LEFT */
+.left {
+  width: 38%;
+}
+
+.brand {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  margin: 10px 0 20px;
+}
+
+textarea {
+  width: 100%;
+  height: 90px;
+  border-radius: 16px;
+  border: none;
+  padding: 14px;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+}
+
+button {
+  margin-top: 14px;
+  padding: 12px 24px;
+  border-radius: 22px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+}
+
+/* RIGHT */
+.right {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right img {
+  width: 320px;
+  opacity: 0.7;
+}
+
+/* ===== OVERLAY ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.card {
+  width: 360px;
+  padding: 26px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.85);
+  text-align: center;
+  animation: pop 0.4s ease;
+}
+
+/* Spinner */
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #ddd;
+  border-top: 3px solid #000;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  animation: spin 1s linear infinite;
+}
+
+/* Overlay Image */
+.overlay-img {
+  max-width: 260px;
+  border-radius: 16px;
+  margin: 14px auto;
+  display: block;
+  animation: floatImg 4s ease-in-out infinite;
+}
+
+/* Actions */
+.overlay-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.overlay-actions button {
+  padding: 8px 16px;
+  border-radius: 18px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+}
+
+/* Utils */
+.hidden {
+  display: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes floatImg {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="left">
+    <div class="brand">MindCanvas</div>
+    <h1>Thoughts<br>to Art</h1>
+
+    <textarea id="thought" placeholder="Describe a feeling, memory, or thought..."></textarea>
+    <button onclick="generateArt()">🎨 Generate Art</button>
+  </div>
+
+  <div class="right">
+    <img src="placeholder.png" alt="Preview">
+  </div>
+</div>
+
+<!-- ===== FLOATING OVERLAY ===== -->
+<div id="overlay" class="overlay hidden">
+  <div class="card">
+    <div id="spinner" class="spinner"></div>
+
+    <img id="overlayImage" class="overlay-img hidden">
+
+    <div id="progressText">Generating…</div>
+
+    <div id="overlayActions" class="overlay-actions hidden">
+      <button id="downloadOverlay">⬇ Download</button>
+      <button id="closeOverlay">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
